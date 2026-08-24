@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LawnPulse PRO - Agronomic Weather, Plant Doctor & Smart Garden Advisor</title>
+  <meta name="description" content="Production-ready agronomic garden advisor featuring real-time weather windows, plant vision AI diagnosis, 12-month seasonal planner, and Google Home voice integration.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Component & Navigation Tabs Container -->
+    <div id="headerContainer"></div>
+
+    <!-- TAB 1: Weather Windows & AI Scenario Assistant -->
+    <main id="tabWeatherView" class="tab-view">
+      <!-- Smart Alerts Banner Container -->
+      <div id="alertsContainer"></div>
+
+      <!-- Current Hero Weather Snapshot -->
+      <section class="hero-weather-card glass-card" style="margin-bottom: 24px;">
+        <div class="current-temp-box">
+          <span id="heroTemp" class="temp-large">--°C</span>
+          <div class="temp-details">
+            <h3 id="heroLocation">Detecting Location...</h3>
+            <p id="heroWeatherDesc" class="weather-desc">Loading real-time forecast...</p>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-tile">
+            <span class="metric-label">Soil Temp</span>
+            <span id="metricSoilTemp" class="metric-val">--</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">24h Rain</span>
+            <span id="metricRain" class="metric-val">--</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Wind Gusts</span>
+            <span id="metricGusts" class="metric-val">--</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Humidity</span>
+            <span id="metricHumidity" class="metric-val">--</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">ET Evaporation</span>
+            <span id="metricEvap" class="metric-val">--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Optimum Activity Windows Cards Grid -->
+      <div id="windowsContainer" style="margin-bottom: 24px;"></div>
+
+      <!-- Hourly Forecast Suitability Timeline -->
+      <div id="timelineContainer" style="margin-bottom: 24px;"></div>
+
+      <!-- AI Intelligence Assistant Chat -->
+      <div id="aiChatContainer"></div>
+    </main>
+
+    <!-- TAB 2: Plant & Turf Vision Doctor -->
+    <section id="tabDoctorView" class="tab-view hidden"></section>
+
+    <!-- TAB 3: Seasonal Garden Calendar -->
+    <section id="tabSeasonalView" class="tab-view hidden"></section>
+
+    <!-- TAB 4: Google Home Voice Assistant Briefing -->
+    <section id="tabVoiceView" class="tab-view hidden"></section>
+
+    <!-- TAB 5: Tools, Tricks & Aeration Masterclass -->
+    <section id="tabGuidesView" class="tab-view hidden"></section>
+  </div>
+
+  <!-- Settings Modal (AI API Key) -->
+  <div id="settingsModal" class="modal-overlay hidden">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3>AI Assistant Engine Settings</h3>
+        <button id="btnCloseModal" class="btn-icon">&times;</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+        LawnPulse includes an intelligent offline agronomy engine out of the box. Optionally enter a Google Gemini API Key to enable advanced multimodal vision analysis and live reasoning.
+      </p>
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 6px;">Google Gemini API Key:</label>
+        <input type="password" id="inputGeminiKey" class="search-input" placeholder="AIzaSy...">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="btnSaveModal" class="btn-pill btn-ai-sparkle">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
